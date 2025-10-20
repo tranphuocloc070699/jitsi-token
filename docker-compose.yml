@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  jitsi-token:
+    build: .
+    container_name: jitsi-token-service
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+      - PORT=3003
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      # Mount static assets
+      - ./logo.png:/app/logo.png
+      - ./app-icon.png:/app/app-icon.png
+      - ./app-store.png:/app/app-store.png
+      - ./ch-play.png:/app/ch-play.png
+      - ./background-1.webp:/app/background-1.webp
+      - ./login.html:/app/login.html
+    networks:
+      - jitsi-network
+
+networks:
+  jitsi-network:
+    driver: bridge
